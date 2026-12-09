@@ -1,18 +1,22 @@
-"""Small Refactor, 214 Files, One Line — entry program.
+#!/usr/bin/env python3
+"""Entry for make.fun: Small Refactor, 214 Files, One Line.
 
-Writes the chosen one-line commit message to /output/entry.txt.
-Standard library only; deterministic: the same bytes every run.
+Writes one commit-message line to /output/entry.txt.
+Stdlib only, no network, no reads outside this file.
 """
 
 import os
 
-LINE = "small refactor: renamed one variable, 214 files, still small"
-# The joke is the denial: 214 files in, the agent still calls it small.
+LINE = "small refactor: renamed one variable, 214 files, oops"
+# One line, 49 characters: the whole joke is the gap between the
+# scale of the diff (214 files) and the size of the reaction (oops).
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    out_dir = "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
         handle.write(LINE + "\n")
 
 
